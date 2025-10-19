@@ -8,6 +8,7 @@
   <meta name="keywords" content="fondos concursables, innovación, tecnología, Perú, convocatorias">
   <meta name="author" content="Gobierno del Perú">
   <meta name="theme-color" content="#003366">
+  
   <style>
     :root {
       --color-principal: #003366;
@@ -18,6 +19,7 @@
       --color-exito: #2e7d32;
       --color-advertencia: #e67e22;
       --color-cerrado: #888;
+      --color-evaluar: #198754;
     }
 
     * {
@@ -35,18 +37,11 @@
     header {
       background: var(--color-principal);
       color: white;
-      padding: 1.5rem;
       text-align: center;
+      padding: 1.5rem;
     }
 
     header h1 { margin-bottom: 0.3rem; }
-
-    .banner {
-      width: 100%;
-      height: 300px;
-      background: url("https://images.unsplash.com/photo-1602080754943-279b0a8efc3b?auto=format&fit=crop&w=1350&q=80") no-repeat center center/cover;
-      border-bottom: 5px solid var(--color-principal);
-    }
 
     .contenedor {
       max-width: 1100px;
@@ -106,9 +101,14 @@
       transition: 0.3s;
       border: none;
       cursor: pointer;
+      font-weight: 500;
     }
 
-    .botones a:hover, button:hover { background: #b91d1d; }
+    .botones a:hover, button:hover { opacity: 0.9; }
+
+    .boton-evaluar {
+      background: var(--color-evaluar);
+    }
 
     .botones a[disabled], button[disabled] {
       background: var(--color-cerrado);
@@ -134,7 +134,6 @@
 
     @media (max-width: 768px) {
       .botones { flex-direction: column; }
-      .banner { height: 200px; }
     }
   </style>
 </head>
@@ -145,8 +144,6 @@
     <p>Convocatoria abierta para impulsar la innovación y el desarrollo nacional</p>
   </header>
 
-  <div class="banner"></div>
-
   <main class="contenedor">
     <div class="encabezado-fondo">
       <h2>Fondo Innovación 2025</h2>
@@ -154,13 +151,13 @@
       <span id="estado-fondo" class="estado abierto">Abierto</span>
     </div>
 
-    <section class="info">
+    <section class="info" aria-label="Información del fondo">
       <div class="info-item">
         <h4>🗓 Plazo de postulación</h4>
         <p>Hasta el <strong>15 de diciembre de 2025</strong></p>
       </div>
       <div class="info-item">
-        <h4>👤 Dirigido a</h4>
+        <h4>👥 Dirigido a</h4>
         <p>Personas naturales o jurídicas con proyectos de innovación tecnológica o científica.</p>
       </div>
       <div class="info-item">
@@ -183,8 +180,8 @@
     <div class="botones">
       <a href="bases-fondo-innovacion2025.pdf" target="_blank">📄 Descargar bases</a>
       <button id="btn-postular">📝 Postular ahora</button>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLScfqxGPFywDiYkNaZREm9o6zvB7ccTVpsC8gEkINsa45JKaIA/viewform" target="_blank" class="boton-evaluar">⭐ Evaluar Fondo</a>
       <a href="index.html">⬅ Volver al portal</a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLScfqxGPFywDiYkNaZREm9o6zvB7ccTVpsC8gEkINsa45JKaIA/viewform" target="_blank">🗣 Evaluar experiencia</a>
     </div>
 
     <section class="resultados-previos">
@@ -204,6 +201,7 @@
   </footer>
 
   <script>
+    // Estado del fondo y control del botón de postulación
     const estadoFondo = "abierto";
     const botonPostular = document.getElementById("btn-postular");
 
@@ -213,19 +211,23 @@
       etiqueta.textContent =
         estadoFondo === "abierto" ? "Abierto" :
         estadoFondo === "por-abrir" ? "Por abrir" : "Cerrado";
+
       botonPostular.disabled = (estadoFondo !== "abierto");
     }
+
     actualizarEstado();
 
     botonPostular.addEventListener("click", () => {
       if (estadoFondo === "abierto") {
-        alert("Redirigiendo al formulario de postulación en línea...");
+        alert("Redirigiendo al login para postulación...");
         window.location.href = "login.html";
       } else {
         alert("La postulación aún no está disponible o ya ha finalizado.");
       }
     });
   </script>
+
 </body>
 </html>
+
 

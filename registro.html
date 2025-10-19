@@ -121,8 +121,8 @@
       <form id="registroForm" onsubmit="return registrarUsuario(event)">
         <input type="text" id="nombre" placeholder="Nombre completo" required />
         <input type="email" id="correo" placeholder="Correo electrónico" required />
+        <input type="text" id="claveSol" placeholder="Clave SOL (SUNAT)" required minlength="6" />
         <input type="password" id="clave" placeholder="Contraseña" required minlength="6" />
-        <input type="password" id="claveSol" placeholder="Clave SOL (SUNAT)" required minlength="6" />
         <button type="submit">Registrarme</button>
       </form>
 
@@ -142,8 +142,8 @@
 
       const nombre = document.getElementById("nombre").value.trim();
       const correo = document.getElementById("correo").value.trim();
-      const clave = document.getElementById("clave").value.trim();
       const claveSol = document.getElementById("claveSol").value.trim();
+      const clave = document.getElementById("clave").value.trim();
 
       if (!nombre || !correo || !clave || !claveSol) {
         alert("Por favor, completa todos los campos.");
@@ -152,7 +152,7 @@
 
       localStorage.setItem(
         "usuarioRegistrado",
-        JSON.stringify({ nombre, correo, clave, claveSol })
+        JSON.stringify({ nombre, correo, claveSol, clave })
       );
 
       alert("✅ Registro exitoso. Ahora puedes iniciar sesión.");
